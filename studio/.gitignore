@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.env.local
+*.log
+
+# Sessions and the trash; templates/ is tracked
+output/
+# a template being written
+templates/.*.tmp/
+
+# Agent container secrets
+container/agent-secrets.env

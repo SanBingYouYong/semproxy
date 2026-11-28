@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "prompt": "A two-storey modern stand-alone house, with its second storey rotated",
+  "boxes": [
+    {
+      "id": "box-ac1acf1a-895c-4fa4-999d-0a1c8c17a181",
+      "label": "ground floor body 1",
+      "description": "",
+      "color": "#f2c14e",
+      "center": [
+        0,
+        0,
+        0.75
+      ],
+      "dimensions": [
+        1.7913663892100058,
+        2.6557689893337892,
+        0.5657112512545368
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-460a393a-937c-4b74-8b1f-4bf0e84d8bb0",
+      "label": "ground floor body 2",
+      "description": "",
+      "color": "#f2c14e",
+      "center": [
+        1.5367629176542847,
+        0.26283753087170253,
+        0.7506170506078518
+      ],
+      "dimensions": [
+        1.4379794086339037,
+        1.5778472325708623,
+        0.5657112512545368
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-47def39a-110b-4ee8-a1d6-4e21e2f9240d",
+      "label": "upper storey",
+      "description": "",
+      "color": "#ef8354",
+      "center": [
+        0.3975002649125595,
+        0.1564955353726541,
+        1.2139422118919423
+      ],
+      "dimensions": [
+        1.8848308508994516,
+        2.7469657465335215,
+        0.4565268905095888
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        36.93979253691681
+      ]
+    }
+  ],
+  "images": [
+    {
+      "fileName": "image.png",
+      "description": "style reference, ignore the basement or the swimming pool",
+      "file": "image_1.png"
+    }
+  ]
+}

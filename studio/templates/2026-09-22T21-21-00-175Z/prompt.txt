@@ -1,0 +1,1 @@
+Create a compact autonomous excavator with a tracked base, enclosed sensor cab, and articulated digging arm. Respect the semantic box layout and keep the silhouette mechanically plausible.

@@ -1,0 +1,13 @@
+[project]
+name = "proxy-studio"
+version = "1.0.0"
+description = "Proxy Studio's Python side: bbox.blend and image normalisation for input packages (tools/)"
+requires-python = ">=3.13"
+dependencies = [
+    "bpy==5.2",
+    "numpy>=2.5",
+    "pillow>=12.3",
+]
+
+[tool.uv]
+package = false

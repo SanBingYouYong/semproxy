@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "prompt": "An office scene with desk and chair and a standing lamp, note that the book on the table should be of fantasy fiction style. With warm lighting from the lamp only. ",
+  "boxes": [
+    {
+      "id": "box-3bf10702-b27c-40bf-8b69-8f26208bb15d",
+      "label": "desk",
+      "description": "",
+      "color": "#f2c14e",
+      "center": [
+        0,
+        0.6393945752942811,
+        0.75
+      ],
+      "dimensions": [
+        3.531606322911207,
+        1.935452313611865,
+        1.4365430924135287
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-fd6f20f4-d2b9-4335-b773-0399faa042e7",
+      "label": "office chair",
+      "description": "facing the desk with a rotation; with turnable wheels on five branches",
+      "color": "#70d6c7",
+      "center": [
+        0.39723609990105874,
+        -1.1915179547788144,
+        0.9906416393440631
+      ],
+      "dimensions": [
+        1.1192894601843437,
+        0.9819841762799767,
+        1.9276102646181539
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        32.17887091225591
+      ]
+    },
+    {
+      "id": "box-d300934d-1068-4f1d-98db-40cb718ce116",
+      "label": "standing lamp",
+      "description": "",
+      "color": "#ef8354",
+      "center": [
+        2.158405466303106,
+        1.221995758788022,
+        1.4749554611773341
+      ],
+      "dimensions": [
+        0.5600932512499227,
+        0.7471153171108442,
+        2.8690392065206867
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-1dce0f5f-5a49-4de6-8667-e73ec78dce75",
+      "label": "lamp shade",
+      "description": "",
+      "color": "#82a7ff",
+      "center": [
+        2.0054254787381636,
+        1.1998177271652806,
+        2.8156760490848267
+      ],
+      "dimensions": [
+        1.4017691449874494,
+        1.250999504000961,
+        0.6767057488578019
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-efc12f28-6144-4f55-8ed2-744407e3d65d",
+      "label": "empty space below desk",
+      "description": "",
+      "color": "#d69cf4",
+      "center": [
+        -0.4878650783265388,
+        0.3706192690743086,
+        0.5110742436643079
+      ],
+      "dimensions": [
+        2.1643123480359665,
+        1.8022528427644446,
+        1.1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-4e168c23-cbb0-4a21-92e0-aa919fcd47e4",
+      "label": "a few drawers",
+      "description": "",
+      "color": "#b7d55a",
+      "center": [
+        1.241137263733477,
+        0.2678078279950554,
+        0.7005067152198485
+      ],
+      "dimensions": [
+        0.9512763800849667,
+        1.1,
+        1.1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-549e7451-7084-41cb-89f5-87c1035e2270",
+      "label": "book",
+      "description": "thick, opened, fantasy/magic style",
+      "color": "#f2c14e",
+      "center": [
+        0.04029077191036956,
+        0.34484469192400935,
+        1.5497152701064862
+      ],
+      "dimensions": [
+        1.4,
+        1.1,
+        0.27124079593722367
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-53dd2b9d-b7a0-45d2-b6e5-2ee2f8a58bf6",
+      "label": "tea cup",
+      "description": "half filled with coffee",
+      "color": "#70d6c7",
+      "center": [
+        -0.9003023463310222,
+        0.2647215668280065,
+        1.5369236203784535
+      ],
+      "dimensions": [
+        0.2770457752444643,
+        0.21767882340636482,
+        0.21767882340636482
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "images": [
+    {
+      "fileName": "book.png",
+      "description": "about this style for the book, but opened",
+      "file": "image_1.png"
+    },
+    {
+      "fileName": "desk-chair.png",
+      "description": "desk and chair is like this, but: desk come with drawers under it, and these should be more warm colored, to play with the warm lighting from the lamp",
+      "file": "image_2.png"
+    },
+    {
+      "fileName": "lamp.png",
+      "description": "lamp",
+      "file": "image_3.png"
+    }
+  ]
+}

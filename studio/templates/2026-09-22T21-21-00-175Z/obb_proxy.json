@@ -1,0 +1,124 @@
+{
+  "parts": [
+    {
+      "part_id": 0,
+      "label": "main body",
+      "description": "Primary chassis and engine enclosure",
+      "center": [
+        0,
+        0,
+        1.15
+      ],
+      "dimensions": [
+        3.4,
+        2.1,
+        1.35
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 1,
+      "label": "operator cab",
+      "description": "Raised cabin on the left side of the chassis",
+      "center": [
+        -0.45,
+        0.1,
+        2.25
+      ],
+      "dimensions": [
+        1.45,
+        1.7,
+        1.35
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 2,
+      "label": "articulated boom",
+      "description": "Long tapered lifting arm extending toward the front",
+      "center": [
+        2.2,
+        0,
+        2.25
+      ],
+      "dimensions": [
+        3.4,
+        0.48,
+        0.55
+      ],
+      "rotation": {
+        "quaternion": [
+          0.981627,
+          0,
+          -0.190809,
+          0
+        ],
+        "matrix": [
+          [
+            0.927184,
+            0,
+            -0.374607
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0.374607,
+            0,
+            0.927184
+          ]
+        ]
+      }
+    }
+  ]
+}

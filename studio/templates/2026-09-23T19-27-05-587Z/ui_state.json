@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "prompt": "A sci-fi cyberpunk style driverless tracktor, with its driver seat/room being replaced with a set of sensors on a small tower-like structure for better view. ",
+  "boxes": [
+    {
+      "id": "box-43e1dac9-d361-4589-ad81-13689341524c",
+      "label": "hull",
+      "description": "",
+      "color": "#f2c14e",
+      "center": [
+        0,
+        0,
+        0.75
+      ],
+      "dimensions": [
+        2.7368107703332707,
+        1.44714622610465,
+        0.6091029018966653
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-5e664fba-4e45-4f99-a521-19f7571e90bc",
+      "label": "driver room / sensor tower",
+      "description": "",
+      "color": "#70d6c7",
+      "center": [
+        -0.8038231341541238,
+        0,
+        1.373021488384422
+      ],
+      "dimensions": [
+        0.9879361252138175,
+        0.9673575624135365,
+        0.6119356195041856
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-d47bcd80-a6cc-49ad-b15b-3db65be3489c",
+      "label": "wheel",
+      "description": "",
+      "color": "#000000",
+      "center": [
+        -0.947543393718921,
+        -0.9221338782653011,
+        0.7472242980186987
+      ],
+      "dimensions": [
+        1.0838663894278133,
+        0.36810028213480867,
+        0.9518401072969219
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-49efe2e2-fe14-4fd1-93d6-3b7243b56d5b",
+      "label": "wheel copy",
+      "description": "",
+      "color": "#000000",
+      "center": [
+        -0.907866975486213,
+        0.8887318844472903,
+        0.7472242980186987
+      ],
+      "dimensions": [
+        1.0838663894278133,
+        0.36810028213480867,
+        0.9518401072969219
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-1e3e8213-a208-4cf9-aa14-703689e99ae6",
+      "label": "front wheel",
+      "description": "",
+      "color": "#a96800",
+      "center": [
+        1.1728134449102157,
+        0.8748387946523911,
+        0.5646633455957215
+      ],
+      "dimensions": [
+        0.7647742243898348,
+        0.2597309138038151,
+        0.6716167111570188
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "box-69e6c508-ec83-4899-8cc7-241e6f4c2079",
+      "label": "front wheel copy",
+      "description": "",
+      "color": "#a96800",
+      "center": [
+        1.1923758961523496,
+        -0.9189056924612787,
+        0.5646633455957215
+      ],
+      "dimensions": [
+        0.7647742243898348,
+        0.2597309138038151,
+        0.6716167111570188
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "images": [
+    {
+      "fileName": "tracktor-1.png",
+      "description": "the tracktor's structure is similar to this one",
+      "file": "image_1.png"
+    },
+    {
+      "fileName": "driverless-sensors.png",
+      "description": "take inspiration for the sensor stack from these driverless cars at the moment, but do make them more sci-fi looking",
+      "file": "image_2.png"
+    }
+  ]
+}

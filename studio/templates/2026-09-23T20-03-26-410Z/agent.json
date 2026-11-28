@@ -1,0 +1,6 @@
+{
+  "cliId": "codex",
+  "binary": "codex",
+  "model": "gpt-6-astra",
+  "variant": "high"
+}

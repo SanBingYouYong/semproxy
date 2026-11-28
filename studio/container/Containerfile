@@ -1,0 +1,110 @@
+# The agent image: what a coding agent needs to build a 3D model with bpy, and
+# nothing else — no repository, no datasets, no host configuration or history.
+# A run sees this image, its workspace at /work and its own home at
+# /home/agent; see container/README.md. Build it with container/build.sh.
+FROM docker.io/library/python:3.13-slim-bookworm
+
+# Blender's runtime libraries (bpy loads X11/GL symbols even headless; EGL and
+# mesa give EEVEE a software context), and the shell tools agents reach for.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxext6 libxkbcommon0 libsm6 \
+      libgl1 libgl1-mesa-dri libegl1 libgomp1 libfontconfig1 libfreetype6 \
+      ca-certificates curl git procps ripgrep less file jq unzip xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python: bpy and friends in /opt/venv, which `python`, `uv run python` and
+# `uv pip install` all resolve to (VIRTUAL_ENV and UV_PYTHON below), so the
+# prompts' "use `uv run python`" holds here exactly as it did on the host.
+ARG UV_VERSION=0.12.19
+RUN curl -fsSL "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz" \
+      | tar -xz --strip-components=1 -C /usr/local/bin uv-x86_64-unknown-linux-gnu/uv uv-x86_64-unknown-linux-gnu/uvx
+COPY requirements.txt /opt/requirements.txt
+RUN uv venv /opt/venv --python /usr/local/bin/python3.13 \
+    && uv pip install --python /opt/venv/bin/python --no-cache -r /opt/requirements.txt \
+    && chmod -R a+rwX /opt/venv
+ENV VIRTUAL_ENV=/opt/venv \
+    UV_PYTHON=/opt/venv/bin/python \
+    PATH=/opt/venv/bin:$PATH
+
+# The agent CLIs, pinned on their own: the host's copies can be any version.
+# The UI lists what these can run (agentDiscovery.ts) — opencode by asking it,
+# codex from the catalogue it fetched itself, claude from the host's catalogue
+# minus the models newer than this claude — reading the versions from the
+# labels set at the end.
+ARG CLAUDE_VERSION=2.1.291
+ARG CLAUDE_SHA256=078fad28d0297c9a25d306b635b2d8816c6839347520f29eb54ffea5d56142fb
+RUN curl -fsSL -o /usr/local/bin/claude \
+      "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-x64/claude" \
+    && echo "${CLAUDE_SHA256}  /usr/local/bin/claude" | sha256sum -c - \
+    && chmod 755 /usr/local/bin/claude
+
+# codex as its full package, the layout its own installer uses: the bare binary
+# alone cannot run a tool, since codex spawns `codex-code-mode-host` from beside
+# its own executable and fails closed without it.
+ARG CODEX_VERSION=0.162.1
+ARG CODEX_PACKAGE_SHA256=a676f5722aae0d86cbe3764332f08eab1fdd89dc0a300b3ad4ffbf48611fa3e3
+RUN curl -fsSL -o /tmp/codex.tgz \
+      "https://github.com/openai/codex/releases/download/rust-v${CODEX_VERSION}/codex-package-x86_64-unknown-linux-musl.tar.gz" \
+    && echo "${CODEX_PACKAGE_SHA256}  /tmp/codex.tgz" | sha256sum -c - \
+    && mkdir -p /opt/codex && tar -xzf /tmp/codex.tgz -C /opt/codex && rm /tmp/codex.tgz \
+    && rm -rf /opt/codex/codex-resources/voice
+ENV PATH=/opt/codex/bin:$PATH
+
+# opencode stays on 1.x: the runner's flags (--dir, --variant), its model
+# listing (models --verbose) and its event reader were all written against it,
+# and 2.x changed every one of them. Its providers are baked in too, so the image
+# says which models it can reach; only their keys come from outside.
+ARG OPENCODE_VERSION=1.18.34
+ARG OPENCODE_SHA256=0f22479647226d1d2dd99595d20082ee7bda3870b62dc6a90b41efc1a71d7e9a
+RUN curl -fsSL -o /tmp/opencode.tgz \
+      "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" \
+    && echo "${OPENCODE_SHA256}  /tmp/opencode.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/opencode.tgz -C /usr/local/bin opencode \
+    && rm /tmp/opencode.tgz
+COPY opencode/opencode.jsonc /etc/opencode/opencode.jsonc
+COPY opencode/plugins/ /etc/opencode/plugins/
+
+# dsh, DeepSeek's own harness, is a Node package rather than a binary: Node is
+# pinned by checksum, and dsh with its whole tree by container/dsh/package-lock.json.
+# Only the three install scripts that set up native binaries run (allowScripts).
+# It is a developer preview that warns of breaking changes, so its headless
+# flags and --json events are pinned along with it (dshArgv.ts, dshEvents.ts).
+ARG NODE_VERSION=24.21.0
+ARG NODE_SHA256=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6
+RUN curl -fsSL -o /tmp/node.tar.xz \
+      "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+    && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+    && mkdir -p /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 \
+    && rm /tmp/node.tar.xz
+ENV PATH=/opt/node/bin:$PATH
+ARG DSH_VERSION=0.2.1-rc.5
+COPY dsh/package.json dsh/package-lock.json /opt/dsh/
+RUN cd /opt/dsh && npm ci --omit=dev --no-audit --no-fund \
+    && test "$(node -p 'require("@deepseek-ai/dsh/package.json").version')" = "${DSH_VERSION}" \
+    && rm -rf /root/.npm \
+    && ln -s /opt/dsh/node_modules/.bin/dsh /usr/local/bin/dsh
+COPY dsh/proxy-agent.patch.yml /etc/dsh/proxy-agent.patch.yml
+
+# No self-updates mid-experiment: the image is the version record. The XDG
+# directories are spelled out because `--userns=keep-id` gives the user a
+# passwd home of /work, and tools that look there (mesa's shader cache) would
+# otherwise litter the workspace.
+ENV DISABLE_AUTOUPDATER=1 \
+    OPENCODE_DISABLE_AUTOUPDATE=1 \
+    OPENCODE_CONFIG=/etc/opencode/opencode.jsonc \
+    DSH_PERMISSION_MODE=danger-full-access \
+    DSH_TELEMETRY_DISABLED=1 \
+    HOME=/home/agent \
+    XDG_CACHE_HOME=/home/agent/.cache \
+    XDG_CONFIG_HOME=/home/agent/.config \
+    XDG_DATA_HOME=/home/agent/.local/share \
+    XDG_STATE_HOME=/home/agent/.local/state
+
+WORKDIR /work
+
+# The CLI versions model discovery reads; last, so changing a label rebuilds no
+# layer above.
+LABEL proxy-agent.claude-version=${CLAUDE_VERSION} \
+      proxy-agent.codex-version=${CODEX_VERSION} \
+      proxy-agent.opencode-version=${OPENCODE_VERSION} \
+      proxy-agent.dsh-version=${DSH_VERSION}

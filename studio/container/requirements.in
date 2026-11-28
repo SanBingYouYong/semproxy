@@ -1,0 +1,8 @@
+# What an agent's scripts may import without installing anything: bpy for
+# modeling and rendering, Pillow for tools/render_bboxes.py and image checks,
+# trimesh and scipy for mesh inspection. `uv pip compile` pins it to
+# requirements.txt, which is what the image installs.
+bpy==5.2.0
+pillow
+trimesh
+scipy

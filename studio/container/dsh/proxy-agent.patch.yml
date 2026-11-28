@@ -1,0 +1,17 @@
+# The one overlay a container turn adds to dsh's shipped headless profile
+# (`dsh --profile headless --patch /etc/dsh/proxy-agent.patch.yml`), so the run
+# is DeepSeek's own harness with nothing changed but the model it is pointed at.
+#
+# The model and its effort are per run, and dsh takes no flag for either: the
+# runner passes them as DSH_MODEL and DSH_REASONING_EFFORT (server/dshArgv.ts),
+# which podman records on the command line. Unset, they fall back to dsh's own
+# defaults (deepseek-flash, and the adapter's "high").
+#
+# The rest of the container setup is dsh's own switches, set in the
+# Containerfile: DSH_PERMISSION_MODE=danger-full-access (the container is the
+# sandbox, as for codex) and DSH_TELEMETRY_DISABLED=1.
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: !!js process.env.DSH_MODEL || 'deepseek-flash'
+    reasoningEffort: !!js process.env.DSH_REASONING_EFFORT || undefined

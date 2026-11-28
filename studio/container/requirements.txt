@@ -1,0 +1,33 @@
+attrs==26.1.0
+    # via cattrs
+bpy==5.2.0
+    # via -r requirements.in
+cattrs==26.2.1
+    # via bpy
+certifi==2026.7.22
+    # via requests
+charset-normalizer==3.5.2
+    # via requests
+cython==3.3.0
+    # via bpy
+idna==3.20
+    # via requests
+numpy==2.5.3
+    # via
+    #   bpy
+    #   scipy
+    #   trimesh
+pillow==12.3.0
+    # via -r requirements.in
+requests==2.34.2
+    # via bpy
+scipy==1.18.1
+    # via -r requirements.in
+trimesh==5.1.1
+    # via -r requirements.in
+typing-extensions==4.16.0
+    # via cattrs
+urllib3==2.8.0
+    # via requests
+zstandard==0.25.0
+    # via bpy

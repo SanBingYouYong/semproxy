@@ -1,0 +1,15 @@
+{
+  "name": "proxy-agent-dsh",
+  "private": true,
+  "description": "DeepSeek Harness (dsh) as the agent image installs it; package-lock.json pins every dependency.",
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.1-rc.5"
+  },
+  "allowScripts": {
+    "@deepseek-ai/dsh-subprocess-local@0.2.1-rc.5": true,
+    "koffi@3.1.1": true,
+    "node-pty@1.2.0-beta.15": true,
+    "@google/genai": false,
+    "protobufjs": false
+  }
+}

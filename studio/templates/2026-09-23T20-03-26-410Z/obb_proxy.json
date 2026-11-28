@@ -1,0 +1,319 @@
+{
+  "parts": [
+    {
+      "part_id": 0,
+      "label": "desk",
+      "center": [
+        0,
+        0.639395,
+        0.75
+      ],
+      "dimensions": [
+        3.531606,
+        1.935452,
+        1.436543
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 1,
+      "label": "office chair",
+      "description": "facing the desk with a rotation; with turnable wheels on five branches",
+      "center": [
+        0.397236,
+        -1.191518,
+        0.990642
+      ],
+      "dimensions": [
+        1.119289,
+        0.981984,
+        1.92761
+      ],
+      "rotation": {
+        "quaternion": [
+          0.96083,
+          0,
+          0,
+          0.277137
+        ],
+        "matrix": [
+          [
+            0.84639,
+            -0.532564,
+            0
+          ],
+          [
+            0.532564,
+            0.84639,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 2,
+      "label": "standing lamp",
+      "center": [
+        2.158405,
+        1.221996,
+        1.474955
+      ],
+      "dimensions": [
+        0.560093,
+        0.747115,
+        2.869039
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 3,
+      "label": "lamp shade",
+      "center": [
+        2.005425,
+        1.199818,
+        2.815676
+      ],
+      "dimensions": [
+        1.401769,
+        1.251,
+        0.676706
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 4,
+      "label": "empty space below desk",
+      "center": [
+        -0.487865,
+        0.370619,
+        0.511074
+      ],
+      "dimensions": [
+        2.164312,
+        1.802253,
+        1.1
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 5,
+      "label": "a few drawers",
+      "center": [
+        1.241137,
+        0.267808,
+        0.700507
+      ],
+      "dimensions": [
+        0.951276,
+        1.1,
+        1.1
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 6,
+      "label": "book",
+      "description": "thick, opened, fantasy/magic style",
+      "center": [
+        0.040291,
+        0.344845,
+        1.549715
+      ],
+      "dimensions": [
+        1.4,
+        1.1,
+        0.271241
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "part_id": 7,
+      "label": "tea cup",
+      "description": "half filled with coffee",
+      "center": [
+        -0.900302,
+        0.264722,
+        1.536924
+      ],
+      "dimensions": [
+        0.277046,
+        0.217679,
+        0.217679
+      ],
+      "rotation": {
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}
